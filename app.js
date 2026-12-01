@@ -1,4 +1,4 @@
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const KEY = 'products';
 const $ = (s) => document.getElementById(s);
 const FIELDS = ['id', 'name', 'description', 'price', 'dateAdded', 'sklad'];
@@ -7,13 +7,18 @@ let products = JSON.parse(localStorage.getItem(KEY) || '[]');
 let editingId = null;
 let sort = { field: null, dir: 1 };
 
+// "01", "001" і "1" — це той самий ID (BUG-001)
+function normalizeId(id) {
+  return /^\d+$/.test(id) ? id.replace(/^0+(?=\d)/, '') : id;
+}
+
 function validate(p) {
   const errors = [];
   if (FIELDS.some((f) => p[f] === '')) errors.push('Усі поля обовʼязкові.');
   if (p.id !== '' && !/^\d+$/.test(p.id)) errors.push('ID має бути цілим невідʼємним числом.');
   if (p.price !== '' && !Number.isFinite(Number(p.price))) errors.push('Price має бути числом.');
   else if (Number(p.price) < 0) errors.push('Price не може бути відʼємною.');
-  if (products.some((x) => x.id === p.id && x.id !== editingId)) errors.push('Товар з таким ID вже існує.');
+  if (products.some((x) => x.id !== editingId && normalizeId(x.id) === normalizeId(p.id))) errors.push('Товар з таким ID вже існує.');
   return errors;
 }
 
@@ -66,6 +71,7 @@ $('form').addEventListener('submit', (e) => {
   const p = Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
   const errors = validate(p);
   if (errors.length) { $('errors').textContent = errors.join(' '); return; }
+  p.id = normalizeId(p.id);
   if (editingId === null) products.push(p);
   else products[products.findIndex((x) => x.id === editingId)] = p;
   save();
