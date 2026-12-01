@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Адмінпанель — Товари</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Адміністративна панель: Товари <small id="version"></small></h1>
+
+<form id="form" novalidate>
+  <h2 id="formTitle">Додати товар</h2>
+  <label>ID* <input id="id" inputmode="numeric"></label>
+  <label>Name* <input id="name" maxlength="100"></label>
+  <label>Description* <textarea id="description" maxlength="500" rows="2"></textarea></label>
+  <label>Price* <input id="price" inputmode="decimal"></label>
+  <label>Date Added* <input id="dateAdded" type="date"></label>
+  <label>Sklad* <select id="sklad">
+    <option value="">— оберіть —</option>
+    <option value="1">1 (є на складі)</option>
+    <option value="0">0 (немає)</option>
+  </select></label>
+  <div id="errors" role="alert"></div>
+  <button type="submit" id="save">Зберегти</button>
+  <button type="button" id="cancel">Скасувати</button>
+</form>
+
+<table>
+  <thead><tr>
+    <th><button type="button" data-sort="id">ID ↕</button></th>
+    <th>Name</th><th>Description</th><th>Price</th><th>Date Added</th>
+    <th><button type="button" data-sort="sklad">Sklad ↕</button></th>
+    <th>Дії</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script src="app.js"></script>
+</body>
+</html>
